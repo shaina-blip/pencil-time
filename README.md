@@ -39,7 +39,7 @@ swift test --package-path PencilTimeCore
 
 ## Moving your existing solves over
 
-In the Pencil Time website, use **Export CSV**. Send the file to your iPhone (AirDrop, Files, email). In the app: **Journal → Import Pencil Time CSV…**, check the preview, tap **Import**. Re-importing the same file adds nothing.
+In the Pencil Time website (https://shaina-blip.github.io/pencil-time/), use **Export CSV**. Send the file to your iPhone (AirDrop, Files, email). In the app: **Journal → Import Pencil Time CSV…**, check the preview, tap **Import**. Re-importing the same file adds nothing.
 
 ## How it’s built
 
@@ -47,7 +47,8 @@ In the Pencil Time website, use **Export CSV**. Send the file to your iPhone (Ai
 PencilTime.xcodeproj      Xcode project (app target + shared scheme)
 PencilTime/               SwiftUI app: screens, theme, icon
 PencilTimeCore/           All timer/journal/CSV/stats rules, no UI. Unit-tested.
-reference/                The original web prototype and build brief (unchanged)
+docs/                     The original web prototype, live on GitHub Pages (plus screenshots)
+reference/                The original build brief
 .github/workflows/ios.yml Builds and tests on a GitHub Mac on every push
 ```
 
