@@ -10,6 +10,8 @@ Native SwiftUI. Everything stays on the phone: no account, no network, no analyt
 - **Journal** – newest first, filter by type, tap to correct, swipe to delete (with confirmation). Export CSV via the share sheet; import a Pencil Time CSV with a preview first. Duplicates are skipped and unrated solves stay unrated.
 - **Patterns** – solves, median, fastest, a chart of recent times and a plain-language trend, filtered by type *and* felt difficulty. No trend is claimed until there are at least 6 matching solves.
 
+![Timer, Next puzzle, Journal and Patterns on an iPhone simulator](docs/screenshots.jpg)
+
 Requires **iOS 17** or later (iPhone). Built with **Xcode 16** or later.
 
 ## Try it on your iPhone (shortest path)
