@@ -39,7 +39,7 @@ struct EntryEditView: View {
                     Stepper(value: $minutes, in: 0...59) { LabeledContent("Minutes", value: "\(minutes)") }
                     Stepper(value: $seconds, in: 0...59) { LabeledContent("Seconds", value: "\(seconds)") }
                 } header: {
-                    Text("Solve time · \(formatDuration(totalSeconds))")
+                    Text("Solve time · \(formatDuration(TimeInterval(totalSeconds)))")
                 }
                 Section("How hard did it feel?") {
                     Picker("Difficulty", selection: $draft.rating) {
