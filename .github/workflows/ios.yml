@@ -42,15 +42,14 @@ jobs:
 
       - name: Build the app for the simulator
         run: |
-          set -o pipefail
           xcodebuild build -project PencilTime.xcodeproj -scheme PencilTime -configuration Debug \
-            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build | tail -30
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build > build-sim.log 2>&1 || { grep -E "error:" -A3 build-sim.log | head -120; tail -20 build-sim.log; exit 1; }
+          grep -E "warning:" build-sim.log | grep PencilTime/ | sort -u | head -40 || true
 
       - name: Build the app for a real iPhone (unsigned, compile check only)
         run: |
-          set -o pipefail
           xcodebuild build -project PencilTime.xcodeproj -scheme PencilTime -configuration Release \
-            -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO -derivedDataPath build-device | tail -30
+            -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO -derivedDataPath build-device > build-dev.log 2>&1 || { grep -E "error:" -A3 build-dev.log | head -120; tail -20 build-dev.log; exit 1; }
 
       - name: Launch on the simulator and take screenshots
         run: |
