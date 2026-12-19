@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#efe9ff"><meta name="apple-mobile-web-app-title" content="Pencil Time"><title>Pencil Time</title><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css?v=3"><script src="./app.js?v=3" defer></script></head>
+<body><main>
+<header><div class="stamp" aria-hidden="true">✎</div><div><p class="eyebrow">THE PAPER PUZZLE JOURNAL</p><h1>Pencil Time</h1></div></header>
+<nav aria-label="Views"><button data-view="timer" aria-pressed="true">Timer</button><button data-view="journal" aria-pressed="false">Journal</button><button data-view="patterns" aria-pressed="false">Patterns</button></nav>
+<p id="notice" role="status"></p>
+<section id="timer"><div class="card">
+<label for="type">What are you solving?</label><div class="flex"><select id="type"></select><button id="custom" class="outline">+ Add type</button></div>
+<form id="add" class="flex" hidden><input id="newtype" aria-label="New puzzle type" maxlength="36" required placeholder="e.g. Nonogram"><button class="outline">Add</button></form>
+<div class="clock"><p id="phase">READY TO SOLVE</p><output id="elapsed" aria-live="off">00:00</output></div>
+<div id="controls" class="flex"><button class="primary fill" id="start">Start</button><button class="outline fill" id="finish" hidden>Finish</button></div><div id="nextBox" hidden><button class="outline" id="next" aria-describedby="nextLabel">Next puzzle</button><p id="nextLabel" class="muted"></p></div><p id="activeLabel" class="muted" hidden></p>
+<form id="save" hidden><fieldset><legend>How hard did it feel?</legend><div class="rating" id="ratings"></div><p id="ratingHint">Optional. Rate the puzzle, not yourself.</p></fieldset>
+<label for="ref">Book / puzzle # <span>optional</span></label><input id="ref" maxlength="100" placeholder="e.g. Color Murdoku, #12">
+<label for="note">A quick note <span>optional</span></label><input id="note" maxlength="240" placeholder="What made it tricky?">
+<button class="primary fill" type="submit">Save solve</button><button class="quiet" id="back" type="button">Back to paused timer</button></form><button type="button" class="quiet" id="discard" aria-expanded="false" aria-controls="resetBox" hidden>Reset timer</button><div id="resetBox" class="reset-box" hidden><p>Reset to 00:00 and discard this unsaved solve? Your journal won’t change.</p><div class="flex"><button type="button" class="outline" id="keepTimer">Keep timer</button><button type="button" class="primary" id="resetTimer">Reset to 00:00</button></div></div>
+</div><p class="foot">Lock your screen if you like. The clock keeps counting until you pause or finish.</p></section>
+<section id="journal" hidden><div class="card"><h2>Solve journal</h2><label for="jfilter">Puzzle type</label><select id="jfilter"></select><p id="empty"></p><ul id="entries"></ul><button id="export" class="outline" hidden>Export CSV</button></div></section>
+<section id="patterns" hidden><div class="card"><h2>Find your patterns</h2><label for="pfilter">Puzzle type</label><select id="pfilter"></select><div id="stats"></div></div></section>
+<footer>Your entries stay in this browser on this device. Export a CSV to keep a copy.</footer>
+</main></body></html>
