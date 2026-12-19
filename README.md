@@ -27,7 +27,9 @@ With a free Apple ID the app keeps working for 7 days; press Run again to refres
 
 ## Simulator
 
-Open the project, pick any iPhone simulator, press Run. Tests: **Product → Test** (⌘U), or from Terminal:
+Open the project, pick any iPhone simulator, press Run.
+
+Tests live in the `PencilTimeCore` package: open `PencilTimeCore/Package.swift` in Xcode and press ⌘U, or from Terminal:
 
 ```sh
 swift test --package-path PencilTimeCore

@@ -33,10 +33,11 @@ jobs:
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
           xcrun simctl list devices | grep "$UDID"
 
-      - name: Core tests on the iPhone simulator (via the app's scheme)
+      - name: Core tests on the iPhone simulator
+        working-directory: PencilTimeCore
         run: |
           set -o pipefail
-          xcodebuild test -project PencilTime.xcodeproj -scheme PencilTime \
+          xcodebuild test -scheme PencilTimeCore \
             -destination "id=${{ steps.sim.outputs.udid }}" | tail -40
 
       - name: Build the app for the simulator
