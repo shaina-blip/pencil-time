@@ -1,4 +1,5 @@
 import SwiftUI
+import PencilTimeCore
 
 /// Paper puzzle journal palette, taken from the prototype.
 enum Theme {
